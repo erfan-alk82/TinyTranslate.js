@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/dkaraush/tinytranslate",
+  "commit": "7a5531ca12c0712394664dd7dc9f94d888c9a6c5",
+  "engineAbi": 3,
+  "license": "Apache-2.0",
+  "files": {
+    "tinytranslate-simd.wasm": {
+      "sha256": "43a17eb1adc319d23e9735b3aa1b7f961eb9f481ac1899a6bafd69c938dc861c"
+    },
+    "tinytranslate-relaxed-simd.wasm": {
+      "sha256": "a4b5b19e5e53d3bb8dca6e4582efd483737a46ef38c1f4bdeeda74cae664e6ba"
+    }
+  },
+  "compiler": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+}

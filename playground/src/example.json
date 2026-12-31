@@ -1,0 +1,22 @@
+[
+  {
+    "isFirst": true,
+    "text": "Hi! Are you still coming to dinner on Friday?",
+    "translation": "سلام! هنوز جمعه میای شام؟"
+  },
+  {
+    "isFirst": false,
+    "text": "سلام! بله، حتماً می‌آیم. چه چیزی با خودم بیاورم؟",
+    "translation": "Hello! Yes, I'll definitely come. What should I bring with me?"
+  },
+  {
+    "isFirst": true,
+    "text": "Great. We start at eight, and my sister is bringing her famous lemon cake.",
+    "translation": "عالیه. ساعت هشت شروع می‌کنیم و خواهرم داره کیک لیموی معروفش رو میاره."
+  },
+  {
+    "isFirst": false,
+    "text": "عالی است! من عاشق کیک لیمویی هستم.",
+    "translation": "It's great! I love lemon cake."
+  }
+]

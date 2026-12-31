@@ -1,0 +1,36 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not attach private messages. Report security problems privately, as SECURITY.md describes.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Smallest code or steps that show it
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, operating system and device
+      placeholder: Firefox 150, Android 16, Pixel 9
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit of TinyTranslate.js
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Error code and message, translator.info, and the bundler if it matters

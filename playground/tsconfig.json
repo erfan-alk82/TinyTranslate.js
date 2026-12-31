@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "paths": {
+      "tinytranslate.js": ["../dist/types/index.d.ts"],
+      "tinytranslate.js/react": ["../dist/types/react/index.d.ts"],
+      "tinytranslate.js/assets/*": ["../dist/assets/*"],
+      "react": ["./node_modules/@types/react"]
+    }
+  },
+  "include": ["src"]
+}

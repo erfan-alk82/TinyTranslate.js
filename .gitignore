@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-e2e/
+coverage/
+.cache/
+src/generated/
+playwright-report/
+test-results/
+*.tgz
+*.log
+.env*
+.DS_Store
+.vscode/
+.idea/

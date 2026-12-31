@@ -1,0 +1,29 @@
+/* Both under the SIL Open Font License 1.1. Only the parts this page needs. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range:
+    U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201E, U+2022,
+    U+2026, U+2039-203A, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2')
+    format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+100-130, U+132-151, U+154-17F, U+192, U+218-21B, U+2C7, U+2D8-2DD, U+1E80-1EF3;
+}
+
+@font-face {
+  font-family: Vazirmatn;
+  src: url('@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2')
+    format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+600-6FF, U+762-763, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC;
+}

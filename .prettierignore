@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+.cache
+src/generated
+src/models/default-manifest.ts
+playwright-report
+test-results
+package-lock.json
+vendor
+dist-e2e

@@ -1,0 +1,666 @@
+@import './fonts.css';
+
+:root {
+  color-scheme: light;
+  --ground: #e4eeea;
+  --surface: #ffffff;
+  --ink: #0f2721;
+  --muted: #4a625a;
+  --line: #c8d8d1;
+  --first: #00695c;
+  --first-soft: #d3ece4;
+  --second: #7d2a6b;
+  --second-soft: #f3dfee;
+  --on-voice: #ffffff;
+  --problem: #fdebe6;
+  --focus: #00695c;
+  font-family:
+    'Atkinson Hyperlegible Next', Vazirmatn, system-ui, 'Segoe UI', 'Noto Sans', sans-serif;
+  font-size: 106.25%;
+  line-height: 1.5;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #0e1f1b;
+  --surface: #162c26;
+  --ink: #e4f1ec;
+  --muted: #a0b8af;
+  --line: #2f4a42;
+  --first: #7fd4bf;
+  --first-soft: #1d443a;
+  --second: #eba6d8;
+  --second-soft: #4a2742;
+  --on-voice: #0e1f1b;
+  --problem: #4c241a;
+  --focus: #ffd166;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.page {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+}
+
+h1,
+h2,
+p,
+ul,
+dl,
+pre {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.45rem);
+  font-weight: 750;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+h1 span {
+  display: inline-block;
+}
+
+h2 {
+  margin-bottom: 0.6rem;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Controls */
+
+button,
+select {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover:not(:disabled),
+select:hover:not(:disabled) {
+  border-color: var(--first);
+}
+
+button:disabled,
+button[aria-disabled='true'],
+select:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button[aria-pressed='true'],
+button.strong {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+button.link {
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.quiet-text {
+  color: var(--muted);
+}
+
+/* Head of the page */
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0 1.75rem;
+}
+
+.header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  align-items: center;
+}
+
+.brand {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.intro {
+  margin: 0.6rem 0 1.4rem;
+  font-size: 1.15rem;
+}
+
+/* The stage */
+
+.stage {
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.language-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.6rem 1rem;
+  align-items: end;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.language-bar label {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  font-weight: 650;
+}
+
+.language-bar .first {
+  color: var(--first);
+}
+
+.language-bar .second {
+  color: var(--second);
+}
+
+.language-bar select {
+  width: 100%;
+}
+
+.language-bar > p {
+  grid-column: 1 / -1;
+}
+
+.problem {
+  margin: 1.25rem 1.5rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: var(--problem);
+}
+
+.problem code {
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+
+.modes {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* Hints for the translator */
+
+.choice {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--muted);
+}
+
+.choice select {
+  min-height: 2.2rem;
+  padding: 0.2rem 0.5rem;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  align-items: center;
+}
+
+.check {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2.2rem;
+  cursor: pointer;
+}
+
+.check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--first);
+}
+
+/* Chat */
+
+.chat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  padding: 1rem 1.5rem 0;
+}
+
+.chat-bar .choice {
+  margin-inline-start: auto;
+}
+
+.example-note {
+  padding: 0.75rem 1.5rem 0;
+}
+
+.chat {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  min-height: 16rem;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  list-style: none;
+}
+
+/* What was written, and under it, in the writer's colour, what the other person reads. */
+.bubble {
+  justify-self: start;
+  max-width: min(34rem, 88%);
+  border-radius: 18px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  scroll-margin-block: 1rem;
+}
+
+.bubble[data-side='second'] {
+  justify-self: end;
+}
+
+.bubble > p {
+  padding: 0.6rem 1.1rem 0.5rem;
+  background: var(--first-soft);
+}
+
+.bubble[data-side='second'] > p {
+  background: var(--second-soft);
+}
+
+.read {
+  padding: 0.55rem 1.1rem 0.75rem;
+  background: var(--first);
+  color: var(--on-voice);
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.bubble[data-side='second'] .read {
+  background: var(--second);
+}
+
+.read button {
+  color: inherit;
+}
+
+.bubble[data-state='waiting'] .read,
+.bubble[data-state='stopped'] .read {
+  font-size: 1rem;
+}
+
+.composers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 20px 20px;
+  background: var(--surface);
+}
+
+/* The message boxes stay in view while the chat scrolls, if the window has room for both. */
+@media (min-width: 48.01rem) and (min-height: 44rem) {
+  .composers {
+    position: sticky;
+    bottom: 0;
+  }
+
+  .chat > li:last-child {
+    scroll-margin-bottom: 12rem;
+  }
+}
+
+.composer {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.composer > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.composer button {
+  border-color: var(--first);
+  background: var(--first);
+  color: var(--on-voice);
+  font-weight: 650;
+}
+
+.composer[data-side='second'] button {
+  border-color: var(--second);
+  background: var(--second);
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--first);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.1rem;
+  resize: vertical;
+}
+
+[data-side='second'] textarea {
+  border-color: var(--second);
+}
+
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.composer textarea {
+  field-sizing: content;
+  max-height: 12rem;
+}
+
+/* Longer text */
+
+.text-view {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pane {
+  display: grid;
+  grid-template-rows: minmax(16rem, 1fr) auto;
+  gap: 0.6rem;
+}
+
+.pane textarea,
+.output {
+  min-height: 16rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.pane textarea {
+  field-sizing: content;
+}
+
+.output {
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--second-soft);
+  border-radius: 12px;
+  background: var(--second-soft);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.pane-bar {
+  min-height: 2.6rem;
+}
+
+/* Work in progress */
+
+.step {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.25rem 1.5rem 0;
+}
+
+.step > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+progress {
+  width: 100%;
+  height: 0.6rem;
+  border: 0;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--line);
+  accent-color: var(--first);
+}
+
+/* No amount is known: a piece of the bar moves, or stands in the middle without motion. */
+progress:not([value]) {
+  appearance: none;
+  background: linear-gradient(var(--first), var(--first)) 50% 0 / 35% 100% no-repeat var(--line);
+}
+
+progress:not([value])::-webkit-progress-bar {
+  background: none;
+}
+
+progress:not([value])::-moz-progress-bar {
+  background: none;
+}
+
+progress[value]::-webkit-progress-bar {
+  background: var(--line);
+}
+
+progress[value]::-webkit-progress-value {
+  background: var(--first);
+}
+
+progress[value]::-moz-progress-bar {
+  background: var(--first);
+}
+
+/* Below the stage */
+
+.below {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 3rem;
+  margin-top: 3.5rem;
+}
+
+.notes {
+  display: grid;
+  gap: 2rem;
+  align-content: start;
+}
+
+.notes ul {
+  margin-bottom: 0.75rem;
+  padding-inline-start: 1.1rem;
+}
+
+.code button {
+  min-height: 2.2rem;
+}
+
+.install,
+.snippet-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.snippet-bar {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.snippet-bar > div {
+  display: flex;
+  gap: 0.4rem;
+}
+
+pre,
+.install code {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.88rem;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 1rem 1.1rem;
+  border-radius: 10px;
+  background: #0f2721;
+  color: #e4f1ec;
+}
+
+dl {
+  display: grid;
+  gap: 0.25rem;
+}
+
+dl > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+}
+
+dt {
+  color: var(--muted);
+}
+
+dd {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 48rem) {
+  .stage {
+    margin-inline: -0.75rem;
+  }
+
+  .language-bar,
+  .chat-bar,
+  .example-note,
+  .chat,
+  .composers,
+  .text-view,
+  .step {
+    padding-inline: 1rem;
+  }
+
+  .problem {
+    margin-inline: 1rem;
+  }
+
+  .language-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .language-bar > button {
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .language-bar > p {
+    grid-row: 2;
+    grid-column: 2;
+    align-self: center;
+  }
+
+  .language-bar select {
+    padding-inline: 0.5rem;
+  }
+
+  .composers,
+  .panes,
+  .below {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .below {
+    gap: 2.5rem;
+  }
+
+  .pane,
+  .pane textarea,
+  .output {
+    grid-template-rows: auto auto;
+    min-height: 9rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition: border-color 120ms ease-out;
+  }
+
+  progress:not([value]) {
+    animation: wait 1.4s ease-in-out infinite alternate;
+  }
+
+  @keyframes wait {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 100% 0;
+    }
+  }
+}
