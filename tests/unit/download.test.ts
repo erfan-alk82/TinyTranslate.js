@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cachedDigests, clearModelCache } from '../../src/models/cache.js';
 import { loadAll, loadAsset, storeAsset } from '../../src/models/download.js';
 import { PART_BYTES } from '../../src/models/fetch.js';
-import { createFakeCaches, makeAsset } from '../helpers.js';
+import { createFakeCaches, makeAsset, sha256 } from '../helpers.js';
 
 const { asset, body } = makeAsset('model', 'model weights');
 const text = (bytes: Uint8Array) => new TextDecoder().decode(bytes);
@@ -161,7 +161,7 @@ describe('a bad connection', () => {
     const fetch = serve((_, init) => rest(init));
     const onBytes = vi.fn();
     const { bytes } = await loadAsset(large.asset, { cache: true, onBytes });
-    expect(bytes).toEqual(large.body);
+    expect(sha256(bytes)).toBe(large.asset.sha256);
     expect(onBytes.mock.calls[0]).toEqual([PART_BYTES]);
     expect(rangeOf(fetch.mock.calls[0]![1])).toBe(`bytes=${PART_BYTES}-`);
     const [store] = fakeCaches.stores.values();
@@ -175,7 +175,8 @@ describe('a bad connection', () => {
       return rest(init);
     });
     const result = await withoutWaiting(loadAsset(large.asset, { cache: true }));
-    expect(result).toMatchObject({ status: 'fulfilled', value: { bytes: large.body } });
+    if (result.status === 'rejected') throw result.reason;
+    expect(sha256(result.value.bytes)).toBe(large.asset.sha256);
     expect(fetch.mock.calls.map(([, init]) => rangeOf(init))).toEqual([
       null,
       'bytes=5000000-',
