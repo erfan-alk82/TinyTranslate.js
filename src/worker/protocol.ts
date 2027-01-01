@@ -8,6 +8,7 @@ export const PROTOCOL_VERSION = 1;
 export interface InitConfig {
   pair: ResolvedPair;
   cache: boolean;
+  sameOriginCredentials?: boolean;
   wasm: ArrayBuffer;
   runtime: EngineInfo['runtime'];
 }

@@ -12,6 +12,7 @@ export const PART_BYTES = 4 * 1024 * 1024;
 const TRANSIENT_STATUS = new Set([408, 425, 429, 500, 502, 503, 504]);
 
 export interface FetchOptions {
+  sameOriginCredentials?: boolean | undefined;
   /** Keep pieces of an unfinished download. */
   cache: boolean;
   signal?: AbortSignal | undefined;
@@ -85,7 +86,7 @@ class Download {
       const from = mayContinue ? this.#received : 0;
       const response = await fetch(url, {
         signal: controller.signal,
-        credentials: 'omit',
+        credentials: this.#options.sameOriginCredentials ? 'same-origin' : 'omit',
         ...(from > 0 && { headers: { range: `bytes=${from}-` } }),
       });
       if (!response.ok || !response.body) {

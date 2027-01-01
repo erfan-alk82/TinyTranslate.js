@@ -188,3 +188,19 @@ Everything rejects with a `TinyTranslateError`, which has `code`, `message`, `re
 | `ABORTED`                | You cancelled                                              | Nothing                                        |
 | `WORKER_FAILED`          | The worker crashed or could not start                      | Create a new translator; check the CSP         |
 | `DISPOSED`               | The translator was disposed                                | Create a new translator                        |
+
+## `listModelCache(options?)` and `removeLanguage(code, options?)`
+
+List stored payloads with their `sha256`, `bytes`, `partial` flag, shared
+`core` flag and matching `languages`. Each unfinished part has its own row.
+Sum rows once to avoid double counting. Unrecognized files have no languages.
+
+`await removeLanguage('fa')` returns the payload bytes deleted, including
+unfinished parts. It keeps the core and files referenced by other languages
+in the selected manifest. Both calls accept `{ manifestUrl }`. A custom
+manifest must be reachable and cannot protect references in other manifests.
+
+For authenticated model files, pass `sameOriginCredentials: true` to
+`downloadModel` or `createTinyTranslate`. Model requests omit cookies by
+default. Opting in permits cookies only for the same origin, including on
+retries. Manifest requests already use the browser's same-origin default.

@@ -23,3 +23,4 @@ export type {
   TranslateOptions,
   Translation,
 } from './types.js';
+export { listModelCache, removeLanguage } from './models/storage.js';

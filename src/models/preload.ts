@@ -29,6 +29,7 @@ function assetsFor(
 /** Downloads the files and keeps them for offline use, without starting the translator. */
 export async function downloadModel({
   onProgress,
+  sameOriginCredentials,
   signal,
   manifestUrl,
   ...request
@@ -41,7 +42,7 @@ export async function downloadModel({
       signal,
       onProgress: (loaded, total) => onProgress?.({ phase: 'download', loaded, total }),
     },
-    storeAsset,
+    (asset, transfer) => storeAsset(asset, { ...transfer, sameOriginCredentials }),
   );
 }
 
