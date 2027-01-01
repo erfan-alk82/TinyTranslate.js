@@ -82,3 +82,28 @@ export async function clearModelCache(): Promise<boolean> {
     return false;
   }
 }
+
+/** Inspect payload sizes without loading model weights into memory. */
+export async function modelEntries() {
+  const cache = await openCache();
+  if (!cache) return [];
+  const entries = [];
+  for (const { url } of await cache.keys()) {
+    if (!url.startsWith(KEY_PREFIX)) continue;
+    const match = /^(?:parts\/([a-f0-9]{64})\/\d+|([a-f0-9]{64}))$/.exec(
+      url.slice(KEY_PREFIX.length),
+    );
+    if (!match) continue;
+    const response = await cache.match(url);
+    if (!response) continue;
+    const length = response.headers.get('content-length');
+    const bytes = length === null ? (await response.blob()).size : Number(length);
+    entries.push({
+      sha256: match[1] ?? match[2]!,
+      partial: !!match[1],
+      bytes,
+      remove: () => cache.delete(url),
+    });
+  }
+  return entries;
+}

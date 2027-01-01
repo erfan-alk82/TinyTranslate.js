@@ -325,3 +325,10 @@ describe('storeAsset', () => {
     expect(await clearModelCache()).toBe(false);
   });
 });
+
+test('model cookies require opt-in and are limited to the same origin', async () => {
+  const fetch = serve(() => new Response(body));
+  await loadAsset(asset, { cache: false });
+  await loadAsset(asset, { cache: false, sameOriginCredentials: true });
+  expect(fetch.mock.calls.map(([, init]) => init.credentials)).toEqual(['omit', 'same-origin']);
+});

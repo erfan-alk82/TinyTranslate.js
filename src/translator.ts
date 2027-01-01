@@ -112,7 +112,10 @@ export async function createTinyTranslate(options: Options): Promise<TinyTransla
 
   const client = await createWorkerClient(options.workerUrl);
   try {
-    const info = await client.init({ pair, cache, wasm, runtime }, { onProgress, signal });
+    const info = await client.init(
+      { pair, cache, wasm, runtime, sameOriginCredentials: options.sameOriginCredentials ?? false },
+      { onProgress, signal },
+    );
     return new WorkerTranslator(client, info, manifest, options);
   } catch (error) {
     const typed = toTinyTranslateError(error, 'WORKER_FAILED');

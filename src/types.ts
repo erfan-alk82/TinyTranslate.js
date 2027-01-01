@@ -22,6 +22,8 @@ export interface Limits {
 
 /** Where the files come from. The defaults need no configuration. */
 export interface SourceOptions {
+  /** Include cookies only on same-origin model file requests. Default: false. */
+  sameOriginCredentials?: boolean;
   /** A self-hosted manifest. Relative model URLs resolve against it. */
   manifestUrl?: string;
   signal?: AbortSignal;

@@ -33,6 +33,7 @@ export class TranslationHost {
   #queue: Promise<void> = Promise.resolve();
   #engine: Engine | undefined;
   #cache = true;
+  #sameOriginCredentials = false;
 
   constructor(post: (event: WorkerEvent) => void) {
     this.#post = post;
@@ -76,6 +77,7 @@ export class TranslationHost {
     }
     const { pair, cache, wasm, runtime } = config;
     this.#cache = cache;
+    this.#sameOriginCredentials = config.sameOriginCredentials ?? false;
     const [core, ...files] = await this.#load(id, [pair.core, ...filesOf(pair)], signal);
     this.#progress(id, { phase: 'initialize', loaded: 0, total: 2 });
     this.#engine = await createEngine(wasm, core!);
@@ -146,7 +148,12 @@ export class TranslationHost {
         signal,
         onProgress: (loaded, total) => this.#progress(id, { phase: 'download', loaded, total }),
       },
-      (asset, transfer) => loadAsset(asset, { cache: this.#cache, ...transfer }),
+      (asset, transfer) =>
+        loadAsset(asset, {
+          cache: this.#cache,
+          sameOriginCredentials: this.#sameOriginCredentials,
+          ...transfer,
+        }),
     );
     throwIfAborted(signal);
     return files.map(({ bytes }) => bytes);

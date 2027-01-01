@@ -183,7 +183,7 @@ const normalize = (tag: string): string => tag.trim().replaceAll('_', '-').toLow
  * Finds a language by its code, by one of its locales, or by the start of an unknown tag: `fr-SN` finds
  * `fr`. Returns the manifest's own spelling.
  */
-function findLanguage({ languages }: ModelManifest, wanted: unknown) {
+export function findLanguage({ languages }: ModelManifest, wanted: unknown) {
   if (typeof wanted !== 'string' || !wanted.trim()) {
     throw new TinyTranslateError(
       'INVALID_ARGUMENT',
